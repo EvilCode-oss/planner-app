@@ -49,7 +49,7 @@ ${NOISE}
 #else
 layout(location=0)out vec4 oC;layout(location=1)out vec4 oE;
 #endif
-uniform sampler2D fa,fb_,ba,bb,fi,bi;uniform vec2 S;uniform float CX,t;uniform float lvl[18];uniform float eyes,lod,dark;uniform vec2 fade;
+uniform sampler2D fa,fb_,ba,bb,fi,bi;uniform vec2 S;uniform float CX,t;uniform float lvl[18];uniform float eyes,lod,la,dark;uniform vec2 fade;
 // шкала картки: до 4, 4-7, 8-11, 12+
 vec3 heat(float n){vec3 a=vec3(.459,.396,.361),b=vec3(.753,.541,.447),c=vec3(.96,.435,.258),d=vec3(1.,.13,.02);return n<4.?mix(a,b,clamp(n-3.,0.,1.)):n<8.?mix(b,c,clamp(n-7.,0.,1.)):mix(c,d,clamp(n-11.,0.,1.));}
 void main(){
@@ -62,7 +62,7 @@ void main(){
   float z=q.w-s*rd[k].x+cs*rd[k].y;
   bool fr=cs>=0.;float sq=s*sm;vec2 uf=vec2(CX+f.x+sq*f.y,y),ub=vec2(CX-(b.x+sq*b.y),y),uv=fr?uf:ub;
   float mx=ss*(.5-.5*smoothstep(0.,.42,abs(cs)));if(f==b)mx=0.;
-  vec4 T=fr?textureLod(fa,uf/S,lod):textureLod(ba,ub/S,lod);if(mx>0.)T=mix(T,fr?textureLod(ba,ub/S,lod):textureLod(fa,uf/S,lod),mx);
+  vec4 T=fr?textureLod(fa,uf/S,la):textureLod(ba,ub/S,la);if(mx>0.)T=mix(T,fr?textureLod(ba,ub/S,la):textureLod(fa,uf/S,la),mx);
   float al=mix(smoothstep(.12,.88,T.b),1.,sl*smoothstep(.72,.9,abs(s))*(k>0&&k<3&&y>590.?0.:1.));al*=clamp((1.-abs(u))*R/1.6,0.,1.);
   if(al<.02)continue;
   float L=T.r*T.r,lum=pow(L,.74)*1.16;
@@ -116,12 +116,12 @@ for(const[p,v,q]of all)if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(
 const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3,0,0]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const tx=(f)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,f],[gl.TEXTURE_MAG_FILTER,f==gl.NEAREST?f:gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t};
 const it=(im,near)=>{const t=tx(near?gl.NEAREST:gl.LINEAR_MIPMAP_LINEAR);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,im);if(!near)gl.generateMipmap(gl.TEXTURE_2D);return t};
-const T={};for(const[k,m,n]of[['fa','fa'],['fb_','fb'],['ba','ba'],['bb','bb'],['fi','fi',1],['bi','bi',1]]){await heroPause();T[k]=it(IM[m],n)}
+const fine=(IM.fa.naturalWidth||IM.fa.width)/M.W;const T={};for(const[k,m,n]of[['fa','fa'],['fb_','fb'],['ba','ba'],['bb','bb'],['fi','fi',1],['bi','bi',1]]){await heroPause();T[k]=it(IM[m],n)}
 const raw=Uint8Array.from(atob(M.T),c=>c.charCodeAt(0)),i16=new Int16Array(raw.buffer),tab=new Float32Array(M.rows*10*2);for(let i=0;i<tab.length;i++)tab[i]=i16[i]/20;
 T.tb=tx(gl.NEAREST);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,10,M.rows,0,gl.RG,gl.FLOAT,tab);
 const HF=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');let W=0,Hh=0,fb1,tc,te,q=[];const fbo=(...t)=>{const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);t.forEach((x,i)=>gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,x,0));gl.drawBuffers(t.map((_,i)=>gl.COLOR_ATTACHMENT0+i));return f};
 const blank=(w,h)=>{const t=tx(gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,HF?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,HF?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);return t};
-let old=[];function size(){const r=st.res||Math.max(1.5,Math.min(devicePixelRatio||1,2)),w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(w==W&&h==Hh||!w)return;W=cv.width=w;Hh=cv.height=h;drop()}
+let old=[];function size(){const r=Math.min(st.res||Math.max(1.5,Math.min(devicePixelRatio||1,2)),Math.max(.8,Math.sqrt(3.4e6/(cv.clientWidth*cv.clientHeight||1)))),w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(w==W&&h==Hh||!w)return;W=cv.width=w;Hh=cv.height=h;drop()}
 const drop=()=>{old.forEach(x=>x.t?gl.deleteTexture(x.t):gl.deleteFramebuffer(x.f));old=[]};
 function glow(){if(old.length)return;
  const mk=(w,h)=>{const t=blank(w,h);old.push({t});return t},fo=(...a)=>{const f=fbo(...a);old.push({f});return f};
@@ -148,7 +148,7 @@ function proj(x,y,back){const X=back?-(x-M.CX):x-M.CX;let k=0,bd=1e9;for(let i=0
 function draw(dt){size();if(!W)return;state(dt);
  const hot=st.eyes>.01&&!st.back,one=!hot&&!st.poster,P=one?P0:P1,u=P.u;let dark=!hot;for(let i=1;i<17&&dark;i++)dark=!(st.lvl[i]>0);
  if(!one)glow();gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,one?null:fb1);gl.viewport(0,0,W,Hh);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(P.p);bind(P,T);
- gl.uniform2f(u('S'),M.W,M.H);gl.uniform1f(u('CX'),M.CX);gl.uniform1f(u('t'),st.time);gl.uniform1f(u('br'),br);gl.uniform1f(u('rows'),Hh);gl.uniform1f(u('dark'),dark?1:0);gl.uniform4f(u('cam'),...cam);gl.uniform3f(u('yaw'),...yaw);gl.uniform3f(u('sway'),...sw);gl.uniform1fv(u('lvl[0]'),st.lvl);gl.uniform1f(u('eyes'),st.eyes);gl.uniform1f(u('lod'),Math.max(0,Math.log2(cam[2]/Hh)));const fd=st.poster?[0,0]:[Hh*(st.full?.2:.22),Hh*(st.full?.01:.02)];gl.uniform2f(u('fade'),...fd);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,Hh);
+ gl.uniform2f(u('S'),M.W,M.H);gl.uniform1f(u('CX'),M.CX);gl.uniform1f(u('t'),st.time);gl.uniform1f(u('br'),br);gl.uniform1f(u('rows'),Hh);gl.uniform1f(u('dark'),dark?1:0);gl.uniform4f(u('cam'),...cam);gl.uniform3f(u('yaw'),...yaw);gl.uniform3f(u('sway'),...sw);gl.uniform1fv(u('lvl[0]'),st.lvl);gl.uniform1f(u('eyes'),st.eyes);gl.uniform1f(u('lod'),Math.max(0,Math.log2(cam[2]/Hh)));gl.uniform1f(u('la'),Math.max(0,Math.log2(cam[2]/Hh*fine)-(fine>1?.3:0)));const fd=st.poster?[0,0]:[Hh*(st.full?.2:.22),Hh*(st.full?.01:.02)];gl.uniform2f(u('fade'),...fd);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,Hh);
  if(one)return;
  gl.useProgram(PB.p);if(hot)q.forEach((o,i)=>{gl.viewport(0,0,o.a,o.b);gl.bindFramebuffer(gl.FRAMEBUFFER,o.fx);bind(PB,{s:te});gl.uniform2f(PB.u('d'),1/o.a,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,o.fy);bind(PB,{s:o.x});gl.uniform2f(PB.u('d'),0,1/o.b);gl.drawArrays(gl.TRIANGLES,0,3)});else q.forEach(o=>{gl.bindFramebuffer(gl.FRAMEBUFFER,o.fy);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)});
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,Hh);gl.useProgram(P2.p);bind(P2,{c:tc,e:te,b1:q[0].y,b2:q[1].y});gl.uniform1f(P2.u('t'),st.time);gl.uniform1f(P2.u('lit'),st.lit);gl.uniform2f(P2.u('fade'),...fd);gl.uniform3f(P2.u('P'),st.poster,cam[2],cam[2]*cam[3]);gl.drawArrays(gl.TRIANGLES,0,3);}
@@ -185,7 +185,8 @@ const kick=()=>{if(!run&&H){last=performance.now()-31;run=requestAnimationFrame(
 /* зміна вигляду: теперішній згасає, на його місці проявляється інший */
 function show(s,f,auto){wait=0;if(s==side&&f==full)return;side=s;full=f;if(auto)opt.on?.(s,f);if(!H)return;clearTimeout(tm);box.classList.add('off');
  tm=setTimeout(()=>{if(!H)return;H.st.back=side;H.st.full=full;step(0);box.classList.remove('off');kick()},calm?0:FADE)}
-const pics=()=>imgs??=Promise.all(['0a.jpg','0b.jpg','0i.png','0a.jpg','0b.jpg','0i.png'].map(u=>load(u))).then(I=>({fa:I[0],fb:I[1],fi:I[2],ba:I[3],bb:I[4],bi:I[5]}),e=>{imgs=null;throw e});
+// великий екран бере зображення тіла вдвічі більшої роздільності; телефону вистачає меншого
+const pics=()=>imgs??=Promise.all((heroTouch?['0a.jpg','0b.jpg','0i.png','0a.jpg','0b.jpg','0i.png']:['0a2.jpg','0b.jpg','0i.png','0a2.jpg','0b.jpg','0i.png']).map(u=>load(u))).then(I=>({fa:I[0],fb:I[1],fi:I[2],ba:I[3],bb:I[4],bi:I[5]}),e=>{imgs=null;throw e});
 /* та сама фігура на іншому полотні: заставка TRIUMPH. hold: поки вона на екрані, картка не малюється */
 const scene=async cv=>heroScene(cv,M,await pics());
 async function start(){if(busy||fail)return;busy=true;try{const c=make(),I=await pics();H=await heroScene(c,M,I);if(!H)throw Error('WebGL2');if(heroTouch)H.st.res=RES[lev];H.st.back=side;H.st.full=full}catch(e){console.warn('Персонаж:',e);fail=true;H=null}

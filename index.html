@@ -25,8 +25,8 @@ p{text-wrap:pretty}a{color:inherit}svg{display:block}:focus-visible{outline:3px 
 .run{position:relative}
 .hero{position:relative;height:100svh;min-height:640px;padding:0 var(--pad) var(--dock);display:flex;align-items:center;overflow:hidden}
 .man{position:absolute;top:0;bottom:calc(var(--dock) - 30px);right:-3vw;width:66vw}.man canvas,.man img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:opacity .9s}.man canvas{opacity:0}.man.on canvas{opacity:1}.man.on img{opacity:0}
-.say{position:relative;z-index:2;max-width:min(680px,52vw);padding-top:40px}
-h1{font-weight:750;font-size:clamp(46px,6.5vw,112px);line-height:.94;letter-spacing:-.058em}
+.say{position:relative;z-index:2;max-width:min(900px,52vw);padding-top:40px}
+h1{font-weight:750;font-size:clamp(46px,6.5vw,148px);line-height:.94;letter-spacing:-.058em}
 .say p{margin-top:28px;max-width:min(31em,37vw);font-size:clamp(17px,1.32vw,21px);color:#cfc8c0}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.btn{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 26px;border-radius:99px;background:var(--red);color:#fff;font-weight:650;font-size:17px;text-decoration:none}.btn svg{width:21px;height:21px;fill:currentColor}.btn:hover{background:#ff5033}.btn.alt{background:#f4f0eb;color:#141211}.btn.alt:hover{background:#fff}
 
@@ -103,7 +103,7 @@ footer{background:var(--bg);color:var(--m);padding:44px var(--pad) 52px;font-siz
 </section>
 </main>
 <footer><nav><a href="privacy.html">Політика приватності</a><a href="terms.html">Умови використання</a></nav><p lang="en">Planner is a personal planner for Windows and Android: tasks, goals, habits, workouts, focus timer and daily reviews. Google sign-in keeps a user’s own data in sync between their devices through the hidden app folder of their own Google Drive. Connecting Google Calendar is optional: Planner shows the user’s events and adds the tasks the user chooses.</p></footer>
-<script src="hero/hero.js" defer></script>
+<script src="hero/hero.js?v=14" defer></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v))
 // шкала кольору та сама, що в планері: від холодного графіту до розжареного
@@ -142,7 +142,7 @@ addEventListener('resize',()=>{const d=day;ticks();day=0;paint(d)});ticks();pain
 if(calm)paint(24),addEventListener('scroll',()=>used||paint(byScroll()),{passive:true});else requestAnimationFrame(intro)
 // --- жива фігура
 addEventListener('load',async()=>{const box=$('.man'),cv=box.querySelector('canvas');try{S=await HERO.scene(cv)}catch(e){console.warn(e)}if(!S)return
-const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;S.st.zoom=Math.max(h/660,Math.min(w/640,h/560));S.st.res=Math.min(devicePixelRatio||1,innerWidth<761?2:1.5)};fit();addEventListener('resize',fit);S.st.rate=2.4
+const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;S.st.zoom=Math.max(h/660,Math.min(w/640,h/560));S.st.res=Math.min(2,Math.max(innerWidth<761?1:1.5,devicePixelRatio||1))};fit();addEventListener('resize',fit);S.st.rate=2.4
 const d=day;day=0;paint(d);S.draw(0);box.classList.add('on');if(calm)return
 let seen=true,last=0;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(box);let q=0;if(matchMedia('(pointer:coarse)').matches)addEventListener('scroll',()=>q=performance.now()+160,{passive:true})
 requestAnimationFrame(function f(t){requestAnimationFrame(f);if(!seen||document.hidden||t<q||t-last<30)return;S.draw(Math.min(.06,(t-last)/1000));last=t})})
