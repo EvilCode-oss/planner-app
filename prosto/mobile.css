@@ -1,0 +1,201 @@
+/* Телефонна версія. Файл підключається лише на вузьких екранах, на комп'ютері не діє. */
+:root{--r:20px;--bar:62px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{display:block;height:100dvh;-webkit-text-size-adjust:100%;touch-action:manipulation}
+main{height:100dvh;padding:calc(16px + var(--st)) 14px calc(var(--bar) + 92px + var(--sb));overflow:hidden auto;overscroll-behavior:contain;scroll-padding-bottom:calc(var(--bar) + 90px)}
+main.main>*{max-width:100%}
+h1{font-size:28px;margin:2px 2px 16px}h2{font-size:22px}
+button{padding:10px 16px}
+input:not([type=checkbox]):not([type=range]),select,textarea{font-size:16px!important;min-height:44px}
+input[type=checkbox]:not(.sw){width:22px;height:22px}
+[data-drag]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* нижнє меню */
+.mbar{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(var(--bar) + var(--sb));padding:6px 6px var(--sb);background:var(--s);border-top:1px solid var(--l)}
+.mbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:0;padding:0;border:0;border-radius:14px;background:none;color:var(--m);font-size:11px;font-weight:550;letter-spacing:-.01em}
+.mbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbar svg{width:23px;height:23px}.mbar button.on{color:var(--t)}.mbar button.on svg{color:var(--a)}
+
+/* повне меню: аркуш знизу */
+nav{position:fixed;z-index:31;left:0;right:0;bottom:0;width:auto;max-height:86dvh;margin:0;padding:10px 14px calc(18px + var(--sb));border-radius:26px 26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px;transform:translateY(105%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility .24s;overscroll-behavior:contain}
+nav.open{transform:none;visibility:visible}
+nav::before{content:"";grid-column:1/-1;justify-self:center;width:40px;height:4px;border-radius:9px;background:var(--l)}
+nav .logo{display:none}nav .grp{grid-column:1/-1;padding:8px 6px 0;font-size:13px}nav .grp:empty{display:none}
+nav button{min-height:50px;padding:0 14px;border-radius:16px;background:var(--soft);font-size:15px;gap:10px}nav button svg{width:20px;height:20px}
+nav button.navadd{background:none;border:1px dashed var(--l)}nav button.navai{grid-column:1/-1;justify-content:center;background:var(--a);color:#fff}
+.mdim{position:fixed;inset:0;z-index:30;background:#000a;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.mdim.open{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){nav,.mdim{transition:none}}
+
+/* кругла кнопка «+ Думка» */
+.jotfab{right:14px!important;bottom:calc(var(--bar) + 14px + var(--sb));height:48px;padding:0 18px;font-size:15px}.callfab{display:none}
+.toast{bottom:calc(var(--bar) + 76px + var(--sb));width:max-content;max-width:calc(100vw - 28px);border-radius:20px}
+
+/* вікна: аркуш на всю ширину знизу */
+dialog:is(.dayform,.pop,.noteform,.ntform){position:fixed;inset:auto 0 0;width:100%!important;max-width:none!important;max-height:92dvh;margin:0;padding:20px 18px calc(18px + var(--sb));border-radius:26px 26px 0 0;overflow:auto;overscroll-behavior:contain;animation:msheet .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes msheet{from{transform:translateY(40px);opacity:0}}@media(prefers-reduced-motion:reduce){dialog{animation:none!important}}
+.pop .btns,.noteform .btns,.ntbtns{position:sticky;bottom:calc(-18px - var(--sb));z-index:3;margin:16px -18px calc(-18px - var(--sb))!important;padding:12px 18px calc(16px + var(--sb));background:inherit;display:flex;flex-wrap:wrap;gap:8px}
+dialog .btns button,.ntbtns button{flex:1 1 auto;min-height:48px}
+.dayform h3{font-size:20px}
+
+/* спільне */
+.grid,.two,.cols2,.toprow,.col,.hgroup,.ggrid,.kpis{grid-template-columns:minmax(0,1fr)}
+.grid,.cols2,.toprow,.kpis{gap:12px}.box{padding:18px}
+.tbar{gap:10px;margin-bottom:14px}.tbar .tsw,.tsw{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.tsw::-webkit-scrollbar,.mscroll::-webkit-scrollbar{display:none}
+.tbar .tsw button{flex:none;padding:0 15px;min-height:40px;white-space:nowrap}
+button.main{min-height:46px}
+
+/* «⋯»: рідші дії рядка зібрані в аркуш, щоб на екрані лишалося головне */
+.mhid{display:none!important}
+main button.mdots{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;color:var(--m);vertical-align:middle}.mdots svg{width:20px;height:20px;fill:currentColor;stroke:none}
+h1 .mdots,h2 .mdots,h3 .mdots{margin:-9px 0 -9px 2px}
+.msheet h3{font-size:17px!important;line-height:1.35;overflow-wrap:anywhere}.msheet div{display:grid;gap:8px}.msheet div button{min-height:52px;border:0;border-radius:16px;background:var(--soft);font-size:16px;text-align:left;padding:0 18px}.msheet div button.bad{color:light-dark(#c22a12,#ff7d63)}.msheet .btns{position:static;margin:10px 0 0!important;padding:0}
+main button.pen.pen.pen{opacity:.55;position:relative}main button.sdel.sdel.sdel{opacity:.8;position:relative;width:32px;height:36px;font-size:22px}
+:is(.pen,.sdel,.qadd,.kx,.tpin,.tdel,.tgrip,.dck.small,.gxset)::before{content:"";position:absolute;inset:-8px}:is(.qadd,.tpin){position:relative}.pen::before,.sdel::before{inset:-6px -4px}
+main .qadd.qadd{width:34px;height:34px;opacity:.85}.qadd.done.done,.qadd.always{opacity:1}
+.mnote{font-size:13px;color:var(--m);margin:0 2px 12px}
+
+/* дашборд */
+.dash{--p:18px;--gap:12px;--r:22px}.dash .dash-head{margin-bottom:14px}.dash .dash-head p button{flex:1;padding:10px 20px}.dash .toprow{margin-bottom:20px;gap:12px}
+.dash .col>h2{font-size:21px;margin-top:6px}.dash .big,.dash .wins-s .gcn{font-size:40px}.dash .total .big{font-size:64px}
+.dash .wins-s{gap:12px}.dash .reward h3{font-size:18px}.dash .reward>p{flex:1}.dash .reward>p button,.dash .reward button{flex:1}
+.dash .dmain{gap:12px;align-items:flex-start}.dash .focus .dtitle h2{font-size:19px;line-height:1.25}.dash .dmain>.dck{margin-top:2px}.dash .tile.focus button.dbig{width:50px;height:50px}
+main .dash .dtitle h2>button.mdots{margin:-9px -6px -9px 0}
+.dash .pill.dtask{gap:10px;padding:10px;align-items:center}.dash .dmsubs .dsubs,.dmsubs .dsubs{padding-left:0}.dsub{padding-left:8px;min-height:44px}
+.dash .dadd button,.dash .tact button{flex:1 1 auto}
+.phead .ptop,.dash .phead .ptop{flex-wrap:wrap;gap:12px 18px;padding:20px var(--p,18px) 16px}.phead .ptop .ptitle{flex:1 1 100%}.phead .ppct,.dash .phead .ppct{margin:0 0 0 auto;align-self:center}
+.dash .tile.phead{padding-bottom:22px}
+.dash .stat{min-height:0}.dash .stat .big{font-size:28px}
+.dash .tile.ink>.row,.gym .tile>.row{flex-wrap:wrap;gap:8px 14px}.dash .whead{gap:10px 24px}
+.dash .wake .pills7{gap:6px}.dash .wake .pills7 i{height:42px}.dash .days,.gym .days{gap:6px}.dash .days button,.gym .days button{height:44px;min-height:0;padding:0}
+.stagebox .tact .lives{margin-left:auto}
+.gpm{margin:0 6px 0 auto}.dash .qrow{gap:12px}
+
+/* цілі */
+.wins-b{padding:12px;gap:14px}.gcsum{flex:1}.gcmain{min-width:0;flex-basis:100%}
+.gproj{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.gproj>:first-child{grid-column:1}.gproj .bar{grid-column:1/-1;grid-row:2}.gproj>b:last-child{grid-column:2;grid-row:1}.gproj>small{grid-column:1/-1}
+.gcard .pfoot span{margin-left:0;flex:1}.gcard .pfoot span button,.gadd button{flex:1}
+
+/* задачі */
+.tbar>button.main{width:100%}.tpage .tbar{gap:10px}.tview button{flex:1!important;justify-content:center;padding:0 10px!important}.tview{width:100%}
+.ptop{padding:16px 16px 12px;gap:10px 20px}.ptop .ptitle{min-width:0;flex:1 1 calc(100% - 60px)}.ptop h2{font-size:19px;line-height:1.25}.ppct{margin-left:auto}.pline{margin:0 16px 8px}
+.tpage .thead{margin:0 16px;padding:14px 0 10px;flex-wrap:wrap}.tpage .titem{margin:0 14px}.tpage .trow{margin:0 -8px;padding:10px 8px;gap:8px 10px;flex-wrap:wrap}.tpage .trow.arch{margin:0 16px}
+.tname{min-width:0;flex:1 1 calc(100% - 110px)}button.ttl{font-size:15.5px;min-height:0;padding:0}
+.tright{flex:1 1 100%;padding-left:48px;gap:8px}.tright:not(:has(>:not(.mhid))){display:none}button.tbtn{height:36px;min-height:0}
+.tpage .tdet,.tdet{padding:6px 0 14px}.tprops{gap:8px}.tprops>*{flex:1 1 auto}.tprops input,.tprops select,.tprops button,.tprops .gsync{min-height:42px;max-width:none}.tprops select{flex-basis:100%}.tlinks{flex-basis:100%!important;margin:0}.tlinks button{flex:1}
+.pend{padding:12px!important;gap:10px}.tpage .tadd{min-width:0;flex-basis:100%}.pend .pfoot{width:100%;margin:0!important}.pfoot select{max-width:100%;flex:1;margin:0}
+.tpage .tnewrow{margin:12px 10px 0;padding:10px}.tnewrow #nt{flex-basis:100%;height:44px}.tnewset{width:100%}.tnewset input{flex:1 1 40%;height:44px}.tnewset button.tbtn{flex:1 1 auto;height:44px}main .tnewset button.tgo{flex-basis:100%;background:var(--on);color:#fff}
+.tvhint{flex-wrap:nowrap}
+.kanban{margin:0 -14px;padding:0 14px 12px;grid-auto-columns:84%;gap:10px;scroll-snap-type:x proximity;scroll-padding:14px}.kanban .box{scroll-snap-align:start;min-height:200px;padding:14px}.mdragging .kanban{scroll-snap-type:none}
+.colhead button{width:36px;height:36px;padding:0;border-radius:50%}.kanban .acts button,.matrix .acts button,.kanban .card .acts .day-b,.matrix .card .acts .day-b,.kanban .card>button,.matrix .card>button{padding:8px 12px;font-size:13px;min-height:36px}.kanban .card,.matrix .card{padding:12px 14px}
+.matrix>.box{height:auto;min-height:120px;overflow:visible}
+
+/* календар: у клітинці число і крапки, самі події списком під місяцем */
+.cal{gap:5px}.cal>b{padding:0;text-align:center}.cal div.day{min-height:52px;padding:7px 2px;border-radius:14px;text-align:center;font-size:0}.cal .day b{display:block;font-size:15px}.cal .day .mdot{display:inline-block;width:6px;height:6px;margin:5px 1.5px 0;border-radius:50%;background:var(--a)}
+.mcalh{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}.mcalh b{font-size:18px;text-transform:capitalize}.mcalh button{width:44px;height:44px;padding:0;border-radius:50%;font-size:20px}
+.magenda{margin-top:18px}.magenda h3{margin:0 2px 10px}.magenda button{display:flex;gap:14px;align-items:flex-start;width:100%;margin:0 0 8px;padding:14px 16px;border:0;border-radius:18px;background:var(--s);text-align:left;font-weight:400}.magenda button>b{flex:none;width:44px;color:var(--m)}.magenda button.now>b{color:var(--a)}.magenda span{flex:1;min-width:0;overflow-wrap:anywhere}.magenda i{display:block;font-style:normal;line-height:1.4}.magenda i+i{margin-top:6px}
+
+/* думки */
+.jot textarea{min-height:64px}.think{gap:12px}.think aside{display:flex;gap:6px;overflow-x:auto;padding:8px;scrollbar-width:none}.think aside::-webkit-scrollbar{display:none}.think aside>*{flex:none;width:auto}.think .sect{padding:10px 14px;min-height:42px}.think .nt{display:none}.think .tools{padding:0;align-items:center}.think .tools button,.think aside .add{font-size:13px;padding:8px 12px}
+.cloud{height:min(56dvh,480px)}.cloud .find{width:calc(100% - 24px)}.cloud .hint{left:14px;right:14px;bottom:8px}
+
+/* звички */
+.hcard{padding:18px!important}.hab{gap:14px}main .hdays button,.hoff{height:44px}.hdays{gap:6px}main .hfoot button{padding:10px 0;margin:-8px 0;font-size:14px}main .hnav button{width:42px;height:42px}
+.hgroup .hmini .hfoot{padding-top:10px}main .hgroup .hcard .pen,main .hgroup .hcard button.sdel.sdel.sdel{top:12px}main .hgroup .hcard .mdots{position:absolute;top:8px;right:8px;margin:0}
+
+/* помодоро */
+main>p:has(button[onclick*="set('work'"]){display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}main>p:has(button[onclick*="set('work'"]) button{padding:0;min-height:46px}main>p:has(button[onclick*="set('work'"]) button:last-child{grid-column:1/-1}
+.pomo{padding:22px 16px}.pomo .dial{width:min(270px,72vw);height:min(270px,72vw)}.pomo .big{font-size:66px}.pomo>button{min-width:42%;min-height:54px;font-size:17px;border-radius:18px}.dots{grid-template-columns:repeat(10,18px);gap:10px}
+
+/* підсумки */
+.vital{padding:20px}.vital h2{font-size:21px}.vform{grid-template-columns:minmax(0,1fr)!important}.vform>*{width:100%}.vdays{display:grid;grid-template-columns:repeat(7,1fr)}main .vdays button{width:auto}.vgot button{width:100%}
+main>p:has(>button){display:flex;flex-wrap:wrap;gap:8px}
+
+/* клієнти: таблиця стає картками */
+.chips{flex-wrap:nowrap!important;overflow-x:auto;margin:0 -14px 14px;padding:0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips>*{flex:none}.chips>button.main{order:-1;margin:0!important}.noteform .chips{flex-wrap:wrap!important;margin:8px 0;padding:0}
+.crm table,.crm tbody{display:block}.crm tr:has(th){display:none}.crm .tbl{overflow:visible}.crm .tbl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--l)}.crm .tbl-row td{padding:0;border:0;background:none!important;box-shadow:none!important;font-size:15px}.crm .tbl-row td:is(:first-child,.tbl-step,.tbl-acts){grid-column:1/-1;max-width:none}.crm .tbl-row td:first-child{font-size:17px}
+.crm .tbl-row td:nth-child(n+2):not(.tbl-acts)::before{display:block;font-size:12px;color:var(--m);margin-bottom:3px}.crm td:nth-child(2)::before{content:"Етап"}.crm td:nth-child(3)::before{content:"Сума"}.crm td:nth-child(4)::before{content:"Наступний крок"}.crm td:nth-child(5)::before{content:"Коли"}
+.crm .tbl-acts{display:flex;flex-wrap:wrap;gap:8px}.crm .tbl-acts>*{flex:1 1 auto;min-height:44px;font-size:15px}.crm td select{width:100%}.crm .tbl-acts select{flex-basis:100%}.crm .tbl-late{box-shadow:inset 3px 0 0 var(--a);padding-left:14px}.crm .tbl-det,.crm .tbl-det td{display:block;padding:14px 0}.frm{grid-template-columns:1fr 1fr}.frm label:is(:first-child){grid-column:1/-1}
+.tbl-det p{display:flex;flex-wrap:wrap;gap:8px}.tbl-det p button{flex:1 1 auto}
+
+/* лічильники й таблиці */
+.tbl-box{padding:16px}.tbl{margin:0 -16px;padding:0 16px;overscroll-behavior-x:contain}.stepper button{width:38px;height:38px;min-height:0;padding:0}.stepper input{width:58px}.tbl-head .thr{width:100%}
+.tbl-box[id^=tb] .tbl :is(th,td):first-child:not([colspan]){max-width:46vw;min-width:120px;white-space:normal}
+.kcount .kx{opacity:.8}.goalset input{width:110px}.knew{min-height:110px}.tbedit>.tbl-head{position:static}.tbnew{padding:18px}
+.tkinds,.tkinds.four{grid-template-columns:1fr 1fr}button.tkind.tkind{padding:14px}.tpick{max-height:52dvh}
+
+/* дерево */
+main>p:has(button[onclick*="addTree"]){display:block}.tree{gap:12px}.tree>.branch{flex:1 1 100%;padding:20px 12px}.branch .chains{overflow-x:auto;justify-content:safe center;margin:0 -12px;padding:4px 12px}
+button.plus{opacity:.55;min-height:0}button.node{min-height:0}.branch>p button,.branch .card button{margin:4px}
+.node{-webkit-touch-callout:none}
+
+/* досягнення */
+.hall{padding:20px;gap:12px}.hall .big{font-size:60px}.trophies{grid-template-columns:1fr 1fr;gap:10px}
+
+/* налаштування */
+.tabsw{grid-template-columns:1fr}.remr>div{min-width:0;flex:1 1 60%}.remr{position:relative}.remr .sw{order:1}.remr button{order:2}main>p>input{width:100%!important;max-width:100%;margin:6px 0 0}
+.wrow{flex-wrap:wrap}.gseg{max-width:100%;overflow-x:auto}.gseg button{min-height:38px;white-space:nowrap}
+
+/* тренування */
+.gym .tile,.gym .gfood,.gym .gfood.gfood{padding:18px!important;border-radius:22px}.gym .tile h2{font-size:23px}.gym .gbopen{width:100%;margin:0}
+.gweight{display:block}.gwcols,.gweight.side .gwcols{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:18px}.gwform{grid-template-columns:1fr 1fr!important}.gwrow{min-height:46px;grid-template-columns:60px 84px 1fr auto auto}
+.gstep{gap:10px}.gym .gstep>button:not(.gkg):not(.gmon){width:44px;height:44px}.grow2{padding:16px}.grow2 .gstep:not(.gset .gstep){flex:1;justify-content:space-between}
+.gsets{grid-template-columns:1fr 1fr;padding:0 0 48px}.gym button.gmore{left:0;right:0;top:auto;bottom:-46px;width:calc(200% + 8px);transform:none;height:40px}.gset:nth-child(2n) button.gmore{left:auto;right:0}.gym button.gdone{height:48px}.gym button.gxset{width:32px;height:32px;margin:-8px -8px -8px 2px;font-size:20px}
+.gym button.gbig,.gstage button.main,.gstage .gsfacts>button{width:100%;min-height:54px;margin:0}.gfoot>small:last-child{margin:0}
+.gplans{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 16px;padding:0 14px;scrollbar-width:none}.gplans::-webkit-scrollbar{display:none}.gplans>*{flex:none}
+.gmxr{grid-template-columns:minmax(0,1fr) auto 56px;height:auto;min-height:0;padding:5px 0;row-gap:5px}.gmxr.bg{height:auto}.gmxr i{grid-column:1/-1;grid-row:2;height:9px}.gmxr.bg i{height:5px}.gmxh{padding:0;height:46px}.gmxh i{height:20px}.gmxh>span{display:none}.gmxh b{grid-column:2}.gmxl{left:0;right:0;top:46px}.gmxl p{opacity:.45}.gc3 section{padding:16px}
+.thbar::after{inset:-20px -40px -20px -60px}.therm{--h:330px}
+.gprogs{grid-template-columns:minmax(0,1fr)!important}.gitem{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto;gap:10px 8px!important;align-items:center}.gitem .gname{min-width:0}.gitem>.gstep{grid-column:2/-1;grid-row:2;justify-content:flex-start;gap:16px}.gitem>.sdel{grid-column:3;grid-row:1}
+.gname button{min-height:0;text-align:left}.gym .gmodes button{padding:14px 16px}.gkfoot{gap:12px}.gkfoot button{width:100%}.greps{grid-template-columns:1fr 1fr!important}.gym .gtd{gap:5px}.gym .gtd button{height:60px;padding:0;min-width:0}.gym .gtd b{font-size:15px}
+.ghint:focus span,.ghint.show span{opacity:1!important;visibility:visible!important}.ghint span{position:fixed!important;left:14px!important;right:14px;bottom:calc(var(--bar) + 20px + var(--sb))!important;width:auto!important;margin:0!important;z-index:40}.ghint span::after{display:none}
+.gmenu{width:min(300px,calc(100vw - 16px))}.gmenu button{min-height:48px}
+.ghrow small:nth-of-type(1){flex-basis:100%}.tdnav button{width:42px!important;height:42px!important}
+@media(max-width:359px){.hdays,.dash .days,.gym .days{gap:4px}.mbar button{font-size:10px}h1{font-size:25px}.trophies{grid-template-columns:1fr}}
+
+.tbar>*{max-width:100%}.tpage .tbar>:not(.tsw):has(.tview){width:100%;display:flex;flex-wrap:wrap;gap:10px}.tpage .tbar .tview{display:flex;width:100%}.tpage .tbar button.main{width:100%}
+.pend .pfoot select{width:100%;min-width:0;flex:1 1 100%}.pend .pfoot label,.pend .pfoot>*{min-width:0;max-width:100%}
+.think aside .sect.sect,.think aside>.sect{width:auto;flex:none}.think .sect span{flex:none}
+.gstage .gsfacts>button{justify-content:center;text-align:center;display:flex;align-items:center}
+main>p>input+input,main>p:has(>input){margin-top:14px}
+
+.msheet h3.h3,.msheet>h3{text-transform:none}.msheet .btns{display:flex}.msheet .btns button{flex:1}
+.tbar .tright{padding:0;display:flex;flex-wrap:wrap;gap:10px;flex:1 1 100%}.tbar .tright>*{flex:1 1 100%}
+.tprops{min-width:0}.tprops select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.gsets{grid-template-columns:repeat(2,minmax(0,1fr))}.gset{min-width:0;padding:12px 10px}.gset .gstep{gap:2px}.gym .gset .gstep>button:not(.gkg){width:40px;height:40px}
+dialog .row,dialog .gbfoot,.gbase>*{flex-wrap:wrap;max-width:100%}
+.ghint span{bottom:calc(var(--bar) + 76px + var(--sb))!important}
+.dsub>.mdots{margin-left:0}.dsub>.dck.small{margin-left:auto;width:36px;height:36px}
+.dayform h3{text-transform:none!important}.dayform h3::first-letter{text-transform:uppercase}
+input[type=radio]{width:22px;height:22px;min-height:0!important;vertical-align:-5px;margin:0 8px 0 0}.dayform fieldset label{padding:6px 0}.dayform .btns{display:flex;gap:8px;flex-wrap:wrap}.dayform .btns button{flex:1 1 auto}.dayform .list+form{margin-top:12px}
+.kcount .kname{padding-right:132px}.noteform .chips button+button{flex:none;overflow:visible}
+.tbl-box[id^=tb] .tbl :is(th,td):first-child:not([colspan]){min-width:150px}
+.jotfab{transition:transform .2s,opacity .2s}.jotfab.mup{transform:translateY(80px);opacity:0;pointer-events:none}
+@media(orientation:landscape) and (max-height:520px){:root{--bar:50px}.mbar span{display:none}nav{grid-template-columns:repeat(4,1fr)}.cloud{height:70dvh}}
+main button.kplus.kplus,main .stepper button{width:38px;height:38px;min-height:0;min-width:0;padding:0}.kpm{gap:10px}
+
+nav .navacc{position:static;grid-column:1/-1;margin:6px 0 0;padding:10px 8px;border:0;font-size:14px;background:none}.accp button{flex:1 1 auto}.tkinds.two2{grid-template-columns:1fr}
+.mpop{position:fixed;inset:0;z-index:80;width:100%;height:100%;border:0;background:var(--bg)}
+.mtime{position:fixed;left:14px;bottom:calc(var(--bar) + 14px + var(--sb));z-index:5;height:48px;padding:0 18px;border-radius:99px;background:#f0391c;border-color:#f0391c;color:#fff;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px #0003}
+.mbar button{position:relative}.mnew{position:absolute;top:8px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--a)}nav .navupd{grid-column:1/-1}
+main p.evadd{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;margin:14px 0 4px}.evadd input{width:100%!important;min-width:0;margin:0}.evadd input:first-child,.evadd .main{grid-column:1/-1;margin:0}.evadd .main{min-height:48px;width:100%}main p:not(.evadd):has(>input:not([type=checkbox],[type=hidden])~button),.trophy p{display:flex;flex-wrap:wrap;gap:10px}.trophy p{justify-content:center}main p>input[type=date]~button.main{flex:1 1 auto}main p:has(>input~button)>input[type=number],main p>#abt{flex:1 1 130px;min-width:0}
+/* зона дотику лишається біля своєї кнопки: без цього вона накривала весь екран і не давала гортати */
+main{position:relative}button.dck.small,button.kx,.gxset{position:relative}
+/* задачі: рівний список, дрібні мітки */
+.tpage .titem.today>.trow,.tpage .trow,.tpage .trow:hover{background:none}.tpage .trow{flex-wrap:nowrap;align-items:flex-start;gap:12px}.tpage .tname{flex:1 1 0;padding-top:3px}.tpage .trow>.tright{display:none}
+.tpage .trow>.dck{position:relative;width:28px;height:28px}.tpage .trow>.dck svg{width:12px;height:12px}.tpage .trow>.dck::before{content:"";position:absolute;inset:-9px}.tpage .trow>.mdots{margin:-5px -6px -5px 0}.tpage .mdots svg{opacity:.7}
+.mtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.mtag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:99px;background:var(--soft);color:var(--m);font-size:11.5px;font-weight:550;line-height:1}.mtag svg{width:10px;height:10px;fill:currentColor;stroke:none}.mtag.top{background:light-dark(#fde6e0,#3a1e17);color:light-dark(#c22a12,#ff7d63)}
+.tpage .tdet{padding:0 0 10px 40px}.tdet .tprops,.pend .pfoot{display:none}.tdet .dsub,.dsubs .dsub{padding:2px 0;gap:10px;min-height:40px}.dsub>span{flex:1;min-width:0;overflow-wrap:anywhere}.dsub>span::before{display:none}.dsub>.dck.small{order:-1;margin:0;width:24px;height:24px}.dsub>.dck.small svg{width:10px;height:10px}.dsub>.mdots{margin-right:-6px}
+main button.msubadd{display:block;min-height:40px;padding:0;border:0;background:none;color:var(--m);font-size:14px;text-align:left}
+.tpage .ptop h2{position:relative;padding-left:22px}.tpage .ptop button.pchev{position:absolute;left:-10px;top:-6px;width:30px;height:36px;margin:0;padding:0}
+.mform .mbody{display:grid;gap:12px}.mform .mbody button{min-height:48px;text-align:center;justify-content:center;border-radius:99px;padding:0 18px}.mform input:not([type=checkbox]),.mform select{width:100%;min-height:48px;font-size:16px;margin:0}.mform small{color:var(--m)}.mform .tprops{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;border:0;margin:0;padding:0}.mform .tprops>:is(button,label,select,small){grid-column:1/-1}.mform .gsync{justify-content:flex-start;gap:8px;min-height:48px;flex-wrap:wrap}.msubs{display:grid;gap:4px;margin:0;color:var(--m);font-size:14px}.msubs:empty{display:none}.mform .mbody button.main{background:var(--a);border-color:var(--a);color:#fff}
+.mform .tnewrow{display:block;margin:0;padding:0;background:none}.mform .tnewset{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:12px}.mform .tnewset button{width:100%;margin:0;grid-column:1/-1}main .mnewadd{margin:6px 24px 0;min-height:44px;font-size:15px}.mform .tnewset button.tgo{background:var(--a);border-color:var(--a);color:#fff;height:48px;font-size:16px}.mform #nt{height:48px;border:1px solid var(--l);border-radius:99px;padding:0 16px;background:var(--s)}
+.msheet div button{padding-top:10px;padding-bottom:10px;line-height:1.3}
+/* швидкий запис тренування: усе по сітці, однакові висоти */
+.tlog .nthead{flex-wrap:wrap;gap:14px 8px;align-items:flex-start}.tlog .nthead>div:first-child{flex:1 1 0;min-width:0}.dayform.tlog h3{font-size:21px;line-height:1.2}.tlog button.ntx{order:1;width:40px;height:40px;margin:-4px -8px 0 0}.tlpick{order:2;flex:1 0 100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.tlog .tlpick button{width:100%;height:42px;border-radius:99px}
+.tlist{margin-top:14px}.tlrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 8px;padding:14px}.tlname{grid-column:1/-1}.tlname small{display:block;margin-top:2px;line-height:1.35}
+.tst{height:44px;padding:0 2px;box-sizing:border-box;justify-content:space-between;min-width:0}.tlog .tst button{width:36px;height:44px}.tsets span{flex:1;min-width:0}.tlog .tst label{flex:1;justify-content:center;min-width:0;padding:0}.tlog .tst input{height:40px;min-height:0;width:50px}.tlog .trep button{width:32px}.tlog .trep input{flex:1;width:0;min-width:0}
+.tlreps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tlreps>small{grid-column:1/-1;margin:2px 0 -2px}.tlreps:is(:has(>:nth-child(3):last-child),:has(>:nth-child(5):last-child)){grid-template-columns:1fr 1fr}
+.tlfoot{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding-top:14px}.tlog .tlfoot button.main{grid-column:1/-1;min-height:50px;font-size:16px}.tlfoot small{white-space:nowrap}.tlog .tlfoot .gquiet{grid-column:2;justify-self:end;min-height:44px;padding:0 4px}
+/* обране на сьогодні трохи світліше за решту, головне з ледь теплим відтінком */
+.tpage .titem.today{margin:6px;padding:0 8px;border-radius:18px;background:color-mix(in srgb,var(--soft) 80%,var(--s));border-color:transparent}.tpage .titem.today:has(>.trow .mtag.top){background:color-mix(in srgb,var(--a) 6%,color-mix(in srgb,var(--soft) 55%,var(--s)))}.tpage .titem.today .mtag:not(.top){background:color-mix(in srgb,var(--t) 9%,transparent)}
+.tlog .tkg{max-width:none;width:auto;justify-self:stretch}.tlog button.main:focus{outline:0;box-shadow:none}
+.gym .gexdd{width:100%;height:48px}.dash .daybox .phead .pfact.pdl b .pleft.pleft.pleft{display:inline!important;margin:0}.dash .phead .ptop{align-items:flex-end}
